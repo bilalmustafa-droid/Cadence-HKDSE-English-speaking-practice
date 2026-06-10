@@ -1,0 +1,137 @@
+// Cadence — HKDSE English Speaking practice with longitudinal progress tracking.
+// SQLite for the prototype; switch `provider` + DATABASE_URL to Postgres later.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model School {
+  id        String    @id @default(cuid())
+  name      String
+  classes   Class[]
+  teachers  Teacher[]
+  createdAt DateTime  @default(now())
+}
+
+model Teacher {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  school    School?  @relation(fields: [schoolId], references: [id])
+  schoolId  String?
+  classes   Class[]
+  createdAt DateTime @default(now())
+}
+
+model Class {
+  id        String    @id @default(cuid())
+  name      String // e.g. "6A English"
+  year      String? // e.g. "S6"
+  school    School?   @relation(fields: [schoolId], references: [id])
+  schoolId  String?
+  teacher   Teacher?  @relation(fields: [teacherId], references: [id])
+  teacherId String?
+  students  Student[]
+  sessions  Session[]
+  createdAt DateTime  @default(now())
+}
+
+model Student {
+  id             String          @id @default(cuid())
+  name           String
+  email          String          @unique
+  avatarSeed     String? // seed for deterministic generated avatar
+  class          Class?          @relation(fields: [classId], references: [id])
+  classId        String?
+  targetBand     Float? // the level the student is aiming for (0–7)
+  joinedAt       DateTime        @default(now())
+  participations Participation[]
+}
+
+model Topic {
+  id           String    @id @default(cuid())
+  code         String    @unique // e.g. "DSE-EDU-014"
+  title        String
+  prompt       String // the discussion question shown to candidates
+  bulletPoints String // JSON string[] — the sub-prompts on the exam card
+  category     String // Education, Technology, Society, Environment, Culture, Health
+  difficulty   String // easy | medium | hard
+  sessions     Session[]
+}
+
+model Session {
+  id             String          @id @default(cuid())
+  topic          Topic           @relation(fields: [topicId], references: [id])
+  topicId        String
+  class          Class?          @relation(fields: [classId], references: [id])
+  classId        String?
+  mode           String          @default("exam") // exam (4-person) | solo (1 human + 3 AI)
+  status         String          @default("completed") // scheduled | live | completed | scored
+  scheduledAt    DateTime        @default(now())
+  startedAt      DateTime?
+  endedAt        DateTime?
+  durationSec    Int? // total discussion length
+  createdAt      DateTime        @default(now())
+  participations Participation[]
+}
+
+// One student's performance in one session — the unit that powers all trends.
+model Participation {
+  id        String  @id @default(cuid())
+  session   Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sessionId String
+  student   Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  studentId String
+
+  // Headline result
+  overallBand Float // 0–7 (mean of the four domain scores)
+
+  // Feature-1 longitudinal metrics (0–100 indices unless noted)
+  vocabRange  Float // lexical range / sophistication index
+  fluency     Float // delivery smoothness index
+  grammar     Float // grammatical accuracy (%)
+  wordsPerMin Float // speaking rate
+  fillerRate  Float // fillers per 100 words (lower = better)
+  talkTimeSec Int // how long this student actually spoke
+
+  // AI examiner written feedback (JSON string[] for the list fields)
+  summary      String
+  strengths    String
+  improvements String
+  nextSteps    String
+
+  scorer    String   @default("mock") // "mock" | "claude" — provenance of the scores
+  createdAt DateTime @default(now())
+
+  domainScores DomainScore[]
+  utterances   Utterance[]
+
+  @@unique([sessionId, studentId])
+}
+
+// Score for one of the four HKDSE Paper 4 domains.
+model DomainScore {
+  id              String        @id @default(cuid())
+  participation   Participation @relation(fields: [participationId], references: [id], onDelete: Cascade)
+  participationId String
+  domain          String // pronunciation | communication | vocabulary | ideas
+  score           Float // 0–7
+  comment         String
+}
+
+// A single turn in the transcript, attributed to a speaker.
+model Utterance {
+  id              String        @id @default(cuid())
+  participation   Participation @relation(fields: [participationId], references: [id], onDelete: Cascade)
+  participationId String
+  tStart          Float // seconds from session start
+  tEnd            Float
+  text            String
+  vocabHighlights String? // JSON string[] — notable lexis used
+  tags            String? // JSON string[] — e.g. ["agrees","builds-on","initiates"]
+}

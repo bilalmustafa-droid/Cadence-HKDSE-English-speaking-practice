@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="270" viewBox="0 0 360 270" role="img" aria-label="AI study partner">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#f4f7fb"/>
+      <stop offset="1" stop-color="#d6dde8"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0.2" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#F4CBA8"/>
+      <stop offset="1" stop-color="#DDA67D"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3B2F28"/>
+      <stop offset="1" stop-color="#221A14"/>
+    </linearGradient>
+    <linearGradient id="blazer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34435C"/>
+      <stop offset="1" stop-color="#1F2A3A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="360" height="270" fill="url(#bg)"/>
+
+  <!-- blazer shoulders -->
+  <path d="M44 270 C50 222 92 198 138 190 L222 190 C268 198 310 222 316 270 Z" fill="url(#blazer)"/>
+  <path d="M138 190 C150 214 150 232 150 232 L138 270 L120 270 C120 230 126 206 138 190 Z" fill="#283546" opacity="0.6"/>
+  <path d="M222 190 C210 214 210 232 210 232 L222 270 L240 270 C240 230 234 206 222 190 Z" fill="#283546" opacity="0.6"/>
+  <!-- shirt + collar -->
+  <path d="M152 192 L180 236 L208 192 Z" fill="#EEF1F6"/>
+  <path d="M152 192 L180 226 L171 192 Z" fill="#D9DFE8"/>
+  <path d="M208 192 L180 226 L189 192 Z" fill="#D9DFE8"/>
+
+  <!-- neck + shadow -->
+  <path d="M161 166 C161 186 199 186 199 166 L199 148 L161 148 Z" fill="#DDA67D"/>
+  <path d="M161 170 C161 180 199 180 199 170 L199 162 L161 162 Z" fill="#C28A61" opacity="0.45"/>
+
+  <!-- back hair -->
+  <ellipse cx="180" cy="96" rx="63" ry="60" fill="url(#hair)"/>
+
+  <!-- ears -->
+  <ellipse cx="122" cy="116" rx="11" ry="15" fill="url(#skin)"/>
+  <ellipse cx="238" cy="116" rx="11" ry="15" fill="url(#skin)"/>
+  <ellipse cx="122" cy="116" rx="5" ry="8" fill="#C28A61" opacity="0.4"/>
+  <ellipse cx="238" cy="116" rx="5" ry="8" fill="#C28A61" opacity="0.4"/>
+
+  <!-- face -->
+  <path d="M122 98 C122 70 140 58 180 58 C220 58 238 70 238 98 C238 132 226 160 200 177 C190 184 170 184 160 177 C134 160 122 132 122 98 Z" fill="url(#skin)"/>
+  <!-- soft shadow on right cheek/jaw for depth -->
+  <path d="M238 98 C238 132 226 160 200 177 C196 179 191 180 187 180 C206 167 219 139 219 102 C219 84 211 73 196 67 C215 70 238 79 238 98 Z" fill="#C28A61" opacity="0.26"/>
+  <!-- subtle highlight on left -->
+  <path d="M132 92 C134 76 146 68 162 66 C150 74 142 90 142 112 C142 136 150 158 166 172 C146 160 130 134 130 104 Z" fill="#FBDDC0" opacity="0.5"/>
+
+  <!-- hairline / side-swept fringe -->
+  <path d="M119 100 C113 62 144 46 180 46 C216 46 247 62 241 100 C237 80 226 70 198 69 C214 75 220 88 219 100 C212 84 196 78 176 80 C152 82 132 90 119 100 Z" fill="url(#hair)"/>
+  <path d="M119 100 C124 88 140 80 160 80 C150 86 144 94 142 104 C133 98 126 98 119 100 Z" fill="#2A2019"/>
+
+  <!-- eyebrows -->
+  <path d="M145 105 C153 99 167 99 175 104" stroke="#36291F" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M185 104 C193 99 207 99 215 105" stroke="#36291F" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- eyes -->
+  <path d="M148 118 C154 112 166 112 172 118 C166 124 154 124 148 118 Z" fill="#ffffff"/>
+  <path d="M188 118 C194 112 206 112 212 118 C206 124 194 124 188 118 Z" fill="#ffffff"/>
+  <circle cx="160" cy="118" r="4.6" fill="#5E3E28"/>
+  <circle cx="200" cy="118" r="4.6" fill="#5E3E28"/>
+  <circle cx="160" cy="118" r="2.2" fill="#1b120b"/>
+  <circle cx="200" cy="118" r="2.2" fill="#1b120b"/>
+  <circle cx="161.6" cy="116.4" r="1.2" fill="#fff"/>
+  <circle cx="201.6" cy="116.4" r="1.2" fill="#fff"/>
+  <path d="M147 114 C154 110 166 110 173 114" stroke="#7A5A44" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M187 114 C194 110 206 110 213 114" stroke="#7A5A44" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+  <!-- nose -->
+  <path d="M180 120 C178 132 175 140 172 145 C176 148 184 148 188 145" stroke="#C28A61" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- mouth -->
+  <path d="M163 159 C172 166 188 166 197 159" stroke="#9A5B43" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M166 159 C173 155 187 155 194 159" stroke="#D69E78" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+</svg>
